@@ -1,10 +1,14 @@
-# short-term-load-forecasting
-24-hour-ahead short-term electricity load forecasting pipeline in Python
-# Supplier & Product Profitability Pipeline (Python)
+# Short-Term Electricity Load Forecasting (Python)
 
-A lightweight Python script for cleaning noisy wholesale/supplier product exports, calculating unit economics (landed cost, platform fees, net profit, and margin), and ranking products by operational constraints (weight and fragility).
+A beginner-friendly, reproducible Python time-series project for **24-hour-ahead hourly electricity demand (load) forecasting**, using a time-ordered train/test split so future data does not leak into training.
 
-## Quickstart
-```bash
-pip install -r requirements.txt
-python pipeline.py
+## What It Does
+- Builds time features (hour of day using sine/cosine, weekend flag) and past load lags (1 hour, 24 hours, and 168 hours ago) plus temperature.
+- Compares models against simple baselines (**Seasonal Naive** and **Ridge Regression**).
+- Measures accuracy using **MAE**, **RMSE**, and **MAPE**.
+
+## How to Run
+1. Install the required packages:
+   `pip install -r requirements.txt`
+2. Run the script:
+   `python forecast.py`
